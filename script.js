@@ -1,0 +1,98 @@
+// Raiya Health Network — homepage interactions
+(function () {
+  const top = document.querySelector('.site-top');
+
+  // Keep body padding equal to the fixed banner + nav height
+  const syncTopHeight = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px');
+  syncTopHeight();
+  window.addEventListener('resize', syncTopHeight);
+  if (document.fonts) document.fonts.ready.then(syncTopHeight);
+
+  // Shadow on the locked header once the page scrolls
+  const onScroll = () => top.classList.toggle('scrolled', window.scrollY > 10);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // FAQ: only one open at a time
+  const faqs = document.querySelectorAll('.faq details');
+  faqs.forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; });
+  }));
+
+  // Pre-select a participant category from audience cards / partnership buttons
+  const form = document.getElementById('register-form');
+  const category = document.getElementById('f-category');
+  const cards = document.querySelectorAll('.audience-card');
+  const setCategory = (value) => {
+    category.value = value;
+    cards.forEach(c => c.classList.toggle('active', c.dataset.category === value));
+  };
+  cards.forEach(c => c.addEventListener('click', () => {
+    setCategory(c.dataset.category);
+    document.getElementById('f-name').focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+  category.addEventListener('change', () => setCategory(category.value));
+  document.querySelectorAll('a[data-category]').forEach(a =>
+    a.addEventListener('click', () => setCategory(a.dataset.category)));
+
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+  const note = (el, msg, ok) => { el.textContent = msg; el.className = 'form-note ' + (ok ? 'ok' : 'err'); };
+
+  // Registration form (front-end only — connect to a backend / form service before launch)
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (e.submitter && e.submitter.dataset.category) setCategory(e.submitter.dataset.category);
+    let valid = true;
+    form.querySelectorAll('input, select').forEach(f => {
+      const bad = f.type === 'checkbox' ? !f.checked
+        : f.type === 'email' ? !emailOk(f.value)
+        : f.required && !f.value.trim();
+      (f.type === 'checkbox' ? f.closest('.consent') : f).classList.toggle('invalid', bad);
+      if (bad) valid = false;
+    });
+    const out = form.querySelector('.form-note');
+    if (!valid) return note(out, 'Please complete all fields and tick the consent box.', false);
+    const data = Object.fromEntries(new FormData(form));
+    console.log('Raiya registration:', data);
+    note(out, `Thank you, ${data.name}! You're on the list — we'll be in touch with launch updates.`, true);
+    form.reset();
+    cards.forEach(c => c.classList.remove('active'));
+  });
+  form.addEventListener('input', e => e.target.classList.remove('invalid'));
+  form.addEventListener('change', e => { if (e.target.type === 'checkbox') e.target.closest('.consent').classList.remove('invalid'); });
+
+  // Quick email signup
+  document.querySelectorAll('.quick-form').forEach(qf => qf.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = qf.querySelector('input');
+    const out = qf.parentElement.querySelector('.form-note');
+    if (!emailOk(input.value)) { input.classList.add('invalid'); return note(out, 'Please enter a valid email address.', false); }
+    input.classList.remove('invalid');
+    note(out, "You're on the list! We'll email you launch updates.", true);
+    qf.reset();
+  }));
+
+  // Reveal on scroll
+  const items = document.querySelectorAll('.section-head, .service-card, .africa-card, .step-card, .mv-card, .audience-card, .register-form, .about-lead, .about-body, .contact-details');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: 0.12 });
+    items.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
