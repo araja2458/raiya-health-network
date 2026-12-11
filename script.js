@@ -31,9 +31,31 @@
     if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; });
   }));
 
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+  const note = (el, msg, ok) => { el.textContent = msg; el.className = 'form-note ' + (ok ? 'ok' : 'err'); };
+
+  // About page: highlight the section-bar link for the section in view
+  const secLinks = document.querySelectorAll('.section-nav a');
+  if (secLinks.length && 'IntersectionObserver' in window) {
+    const byId = {};
+    secLinks.forEach(a => { byId[a.getAttribute('href').slice(1)] = a; });
+    const so = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      secLinks.forEach(a => a.classList.remove('current'));
+      const a = byId[en.target.id];
+      if (a) {
+        a.classList.add('current');
+        const bar = a.parentElement; // keep the active chip visible on narrow screens
+        bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(byId).forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
+  }
+
   // Pre-select a participant category from audience cards / partnership buttons
   const form = document.getElementById('register-form');
   const category = document.getElementById('f-category');
+  if (form) {
   const cards = document.querySelectorAll('.audience-card');
   const setCategory = (value) => {
     category.value = value;
@@ -47,9 +69,6 @@
   category.addEventListener('change', () => setCategory(category.value));
   document.querySelectorAll('a[data-category]').forEach(a =>
     a.addEventListener('click', () => setCategory(a.dataset.category)));
-
-  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
-  const note = (el, msg, ok) => { el.textContent = msg; el.className = 'form-note ' + (ok ? 'ok' : 'err'); };
 
   // Registration form (front-end only — connect to a backend / form service before launch)
   form.addEventListener('submit', (e) => {
@@ -73,6 +92,7 @@
   });
   form.addEventListener('input', e => e.target.classList.remove('invalid'));
   form.addEventListener('change', e => { if (e.target.type === 'checkbox') e.target.closest('.consent').classList.remove('invalid'); });
+  }
 
   // Quick email signup
   document.querySelectorAll('.quick-form').forEach(qf => qf.addEventListener('submit', (e) => {
@@ -86,7 +106,7 @@
   }));
 
   // Reveal on scroll
-  const items = document.querySelectorAll('.section-head, .service-card, .africa-card, .step-card, .mv-card, .audience-card, .register-form, .about-lead, .about-body, .contact-details');
+  const items = document.querySelectorAll('.section-head, .service-card, .africa-card, .step-card, .mv-card, .audience-card, .register-form, .about-lead, .about-body, .contact-details, .ab-head, .network-panel, .ab-question, .timeline li, .name-graphic, .principles div, .founder-card, .founder-story, .founder-message, .founder-quote, .values-grid article, .approach');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
