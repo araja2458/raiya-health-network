@@ -118,15 +118,16 @@ p { margin: 0 0 1em; }
 .hero-bg {
   position: absolute; inset: 0;
   background: url("assets/hero-main.jpg") center 28%/cover no-repeat;
-  filter: blur(1.5px) saturate(.85);
-  transform: scale(1.06);
+  filter: blur(.8px) saturate(.9);
+  transform: scale(1.03);
 }
-.hero-bg::after {
+.hero-bg::after { /* darker in the middle behind the text, lighter at the sides so the team shows */
   content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse at center, rgba(14,42,43,.42) 0%, rgba(14,42,43,.62) 70%),
-    linear-gradient(180deg, rgba(14,42,43,.55) 0%, rgba(14,42,43,.35) 50%, rgba(14,42,43,.7) 100%);
+    radial-gradient(ellipse 55% 60% at 50% 52%, rgba(14,42,43,.58) 0%, rgba(14,42,43,.38) 60%, rgba(14,42,43,.22) 100%),
+    linear-gradient(180deg, rgba(14,42,43,.45) 0%, rgba(14,42,43,.12) 45%, rgba(14,42,43,.55) 100%);
 }
+.hero-content .hero-sub, .hero-content .hero-eyebrow, .cta-item span { text-shadow: 0 1px 12px rgba(0,0,0,.45); }
 .hero-content { position: relative; }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 18px;
