@@ -2,7 +2,7 @@
 (function () {
   const top = document.querySelector('.site-top');
 
-  // Keep body padding equal to the fixed banner + nav height
+  // Keep body padding equal to the fixed nav height
   const syncTopHeight = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px');
   syncTopHeight();
   window.addEventListener('resize', syncTopHeight);

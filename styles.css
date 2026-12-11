@@ -18,7 +18,7 @@
   --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --logo: "Montserrat", "Inter", sans-serif;
-  --top-h: 104px; /* banner + nav height, kept in sync by script.js */
+  --top-h: 64px; /* nav height, kept in sync by script.js */
   --radius: 18px;
 }
 
@@ -76,23 +76,13 @@ p { margin: 0 0 1em; }
 .btn-ghost { border-color: var(--green-700); color: var(--green-700); background: transparent; }
 .btn-ghost:hover { background: var(--green-700); color: #fff; }
 
-/* ---------- Fixed top (banner + nav) ---------- */
+/* ---------- Fixed top (nav) ---------- */
 .site-top {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
   background: var(--green-900);
   transition: box-shadow .25s;
 }
 .site-top.scrolled { box-shadow: 0 6px 24px rgba(0,0,0,.18); }
-.announce {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 9px 20px;
-  font-size: 13px; color: #e6ebe9;
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  text-align: center;
-}
-.announce p { margin: 0; }
-.announce a { color: var(--pink); font-weight: 600; text-underline-offset: 3px; }
-.announce .dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 4px rgba(233,191,179,.2); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .logo {
   font-family: var(--logo); font-weight: 800; font-size: 19px; letter-spacing: .04em;
@@ -598,7 +588,6 @@ html:has(.about-page) { scroll-padding-top: calc(var(--top-h) + 70px); }
 }
 @media (max-width: 640px) {
   .container, .container.narrow { width: calc(100% - 36px); }
-  .announce { font-size: 12px; padding: 8px 14px; }
   .logo { font-size: 16px; }
   .hero { padding: 64px 0 130px; min-height: 0; }
   .hero-eyebrow { font-size: 11px; letter-spacing: .14em; gap: 10px; }
