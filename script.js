@@ -2,13 +2,13 @@
 (function () {
   const top = document.querySelector('.site-top');
 
-  // Keep body padding equal to the fixed nav height
+  // Track the fixed nav height (the heroes pad their top by it)
   const syncTopHeight = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px');
   syncTopHeight();
   window.addEventListener('resize', syncTopHeight);
   if (document.fonts) document.fonts.ready.then(syncTopHeight);
 
-  // Shadow on the locked header once the page scrolls
+  // Header is transparent over the hero; green with a shadow once the page scrolls
   const onScroll = () => top.classList.toggle('scrolled', window.scrollY > 10);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -19,10 +19,12 @@
   toggle.addEventListener('click', () => {
     const open = links.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open);
+    top.classList.toggle('menu-open', open);
   });
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     links.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
+    top.classList.remove('menu-open');
   }));
 
   // FAQ: only one open at a time
