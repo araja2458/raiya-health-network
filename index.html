@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215g" />
+  <link rel="stylesheet" href="styles.css?v=20261215j" />
 </head>
 <body>
 
@@ -246,7 +246,7 @@
         <div class="section-head center">
           <p class="eyebrow">Join the Raiya Network</p>
           <h2>Building Africa's Healthcare Future, Together.</h2>
-          <p>Healthcare transformation requires collaboration. Whether you need care, deliver medical services, or build healthcare solutions, there is a place for you in the Raiya Network.</p>
+          <p>Transforming healthcare requires collaboration. Whether you're seeking better access to care, delivering medical services, or building healthcare solutions, there's a place for you in the Raiya Network.</p>
         </div>
         <div class="join-grid">
           <div class="join-faq" id="faq">
@@ -287,50 +287,24 @@
           <form class="register-form" id="register-form" novalidate>
             <p class="eyebrow">Register your interest</p>
             <h3>Join the Network</h3>
+            <fieldset class="choice-group">
+              <legend>I'm interested in Raiya as a…</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="category" value="patient" checked /><span>Patient / Individual</span></label>
+                <label class="choice"><input type="radio" name="category" value="provider" /><span>Doctor / Healthcare Provider</span></label>
+                <label class="choice"><input type="radio" name="category" value="facility" /><span>Hospital / Clinic</span></label>
+                <label class="choice"><input type="radio" name="category" value="diagnostics" /><span>Pharmacy / Laboratory / Diagnostics</span></label>
+                <label class="choice"><input type="radio" name="category" value="government" /><span>Government / Health Organization</span></label>
+                <label class="choice"><input type="radio" name="category" value="partner" /><span>Investor / Technology Partner</span></label>
+              </div>
+            </fieldset>
             <div class="field">
-              <label for="f-name">Name or organization</label>
+              <label for="f-name">Name / Organization</label>
               <input id="f-name" name="name" type="text" placeholder="Your name or organization" required />
             </div>
             <div class="field">
-              <label for="f-email">Email</label>
+              <label for="f-email">Email address</label>
               <input id="f-email" name="email" type="email" placeholder="you@example.com" required />
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="f-country">Country</label>
-                <select id="f-country" name="country" required>
-                  <option value="">Select country</option>
-                  <option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option>
-                  <option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option>
-                  <option>Egypt</option><option>Morocco</option><option>Senegal</option><option>Côte d'Ivoire</option>
-                  <option>Cameroon</option><option>Zambia</option><option>Zimbabwe</option><option>Other African country</option>
-                  <option>Outside Africa</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="f-category">Participant category</label>
-                <select id="f-category" name="category" required>
-                  <option value="">Select category</option>
-                  <option value="individual">Individual / Patient</option>
-                  <option value="provider">Healthcare Provider</option>
-                  <option value="organization">Organization</option>
-                  <option value="partner">Innovation Partner</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="f-interest">Area of interest</label>
-              <select id="f-interest" name="interest" required>
-                <option value="">Select area of interest</option>
-                <option>Virtual Healthcare &amp; Telemedicine</option>
-                <option>Smart Telemedicine Kiosks</option>
-                <option>Digital Patient Intake &amp; Health Records</option>
-                <option>Connected Healthcare Services</option>
-                <option>AI-Enabled Healthcare Technology</option>
-                <option>Healthcare Infrastructure &amp; Provider Solutions</option>
-                <option>Partnership / Investment</option>
-                <option>Launch updates only</option>
-              </select>
             </div>
             <label class="consent">
               <input type="checkbox" name="consent" required />
@@ -354,8 +328,7 @@
         <p>We're building more than a healthcare platform. We're building a network that brings people, technology, and healthcare services together to create a healthier Africa.</p>
         <p class="closing-tag">Better health for Africa, built by Africans.</p>
         <div class="closing-ctas">
-          <a href="#join" class="btn btn-pink">Join the Network</a>
-          <a href="#join" class="btn btn-outline" data-category="partner">Partner With Raiya</a>
+          <a href="#join" class="btn btn-pink">Be part of the Raiya Network</a>
         </div>
       </div>
     </section>
@@ -403,11 +376,10 @@
       </div>
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Raiya Health Network. All rights reserved.</p>
-        <p><a href="#">[Privacy policy]</a> · <a href="#">[Terms]</a></p>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=20261215g"></script>
+  <script src="script.js?v=20261215h"></script>
 </body>
 </html>

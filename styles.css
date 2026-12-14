@@ -231,7 +231,7 @@ p { margin: 0 0 1em; }
 .section-head { max-width: 780px; margin-bottom: 50px; }
 .section-head.center { text-align: center; margin-inline: auto; }
 .section-head h2 { font-size: clamp(32px, 4.2vw, 46px); margin-bottom: 16px; }
-.section-head p:not(.eyebrow) { font-size: 17px; }
+.section-head p:not(.eyebrow) { font-size: 17px; text-wrap: pretty; }
 .section-head p:last-child { margin-bottom: 0; }
 #solutions .section-head p:not(.eyebrow) { font-size: 16px; } /* slightly smaller intro for Solutions */
 .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -318,6 +318,15 @@ p { margin: 0 0 1em; }
   background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px;
 }
 .field input:focus, .field select:focus { border-color: var(--green-700); box-shadow: 0 0 0 3px rgba(15,76,69,.12); }
+.choice-group { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.choice-group legend { padding: 0; margin-bottom: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  font-size: 14px; line-height: 1.35; color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s; }
+.choice:hover { border-color: var(--rose); }
+.choice input { width: 17px; height: 17px; margin: 0; flex: none; accent-color: var(--green-700); }
+.choice:has(input:checked) { border-color: var(--green-700); background: #eef4f2; } /* selected option */
+.choice:has(input:focus-visible) { outline: 2px solid var(--rose); outline-offset: 2px; }
 .field .invalid, .invalid { border-color: #c0564b !important; }
 .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; margin: 6px 0 24px; cursor: pointer; }
 .consent input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--green-700); }
@@ -349,7 +358,7 @@ p { margin: 0 0 1em; }
 .closing h2 { color: #fff; font-size: clamp(34px, 5vw, 60px); margin-bottom: 22px; }
 .closing h2 em { color: var(--pink); }
 .closing p { font-size: 17px; color: #eef1f0; max-width: 640px; margin-inline: auto; }
-.closing-tag { font-family: var(--serif); font-style: italic; font-size: 20px !important; color: var(--pink) !important; margin: 6px auto 30px !important; }
+.closing-tag { font-weight: 500; color: #fff !important; margin: 6px auto 30px !important; } /* plain white tagline */
 .closing-ctas { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
 /* ---------- Contact (text style) ---------- */
@@ -588,6 +597,7 @@ html:has(.about-page) { scroll-padding-top: calc(var(--top-h) + 70px); }
   .service-grid, .africa-grid { grid-template-columns: repeat(2, 1fr); }
   .step-grid { grid-template-columns: repeat(2, 1fr); }
   .join-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .choice-grid { grid-template-columns: 1fr; }
   .contact-details { padding-top: 0; }
   .ab-split, .founder, .approach { grid-template-columns: 1fr; gap: 40px; }
   .founder-card { position: static; max-width: 380px; }

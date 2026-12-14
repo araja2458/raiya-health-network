@@ -54,21 +54,13 @@
     Object.keys(byId).forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
   }
 
-  // Pre-select a participant category from audience cards / partnership buttons
+  // Pre-select the "interested as" option from partnership buttons
   const form = document.getElementById('register-form');
-  const category = document.getElementById('f-category');
   if (form) {
-  const cards = document.querySelectorAll('.audience-card');
   const setCategory = (value) => {
-    category.value = value;
-    cards.forEach(c => c.classList.toggle('active', c.dataset.category === value));
+    const r = form.querySelector(`input[name="category"][value="${value}"]`);
+    if (r) r.checked = true;
   };
-  cards.forEach(c => c.addEventListener('click', () => {
-    setCategory(c.dataset.category);
-    document.getElementById('f-name').focus({ preventScroll: true });
-    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }));
-  category.addEventListener('change', () => setCategory(category.value));
   document.querySelectorAll('a[data-category]').forEach(a =>
     a.addEventListener('click', () => setCategory(a.dataset.category)));
 
@@ -77,7 +69,7 @@
     e.preventDefault();
     if (e.submitter && e.submitter.dataset.category) setCategory(e.submitter.dataset.category);
     let valid = true;
-    form.querySelectorAll('input, select').forEach(f => {
+    form.querySelectorAll('input:not([type="radio"]), select').forEach(f => {
       const bad = f.type === 'checkbox' ? !f.checked
         : f.type === 'email' ? !emailOk(f.value)
         : f.required && !f.value.trim();
@@ -85,12 +77,11 @@
       if (bad) valid = false;
     });
     const out = form.querySelector('.form-note');
-    if (!valid) return note(out, 'Please complete all fields and tick the consent box.', false);
+    if (!valid) return note(out, 'Please add your name, a valid email, and tick the consent box.', false);
     const data = Object.fromEntries(new FormData(form));
     console.log('Raiya registration:', data);
     note(out, `Thank you, ${data.name}! You're on the list — we'll be in touch with launch updates.`, true);
     form.reset();
-    cards.forEach(c => c.classList.remove('active'));
   });
   form.addEventListener('input', e => e.target.classList.remove('invalid'));
   form.addEventListener('change', e => { if (e.target.type === 'checkbox') e.target.closest('.consent').classList.remove('invalid'); });
