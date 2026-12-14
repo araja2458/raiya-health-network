@@ -42,15 +42,20 @@ p { margin: 0 0 1em; }
 .container { width: min(1140px, 100% - 48px); margin-inline: auto; }
 .container.narrow { width: min(760px, 100% - 48px); }
 
-.eyebrow {
-  font-size: 12px;
-  font-weight: 600;
+.eyebrow { /* section labels: bigger, bolder, on a soft pink pill like the "Coming soon" tags */
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--rose-dark);
+  background: rgba(176,112,122,.13);
+  padding: 7px 16px 6px;
+  border-radius: 999px;
   margin-bottom: 14px;
 }
 .eyebrow.light { color: var(--rose-light); }
+.eyebrow.light, .signup-left .eyebrow { background: rgba(242,201,207,.14); } /* pill on dark green */
 .muted { color: var(--muted); }
 
 /* ---------- Buttons ---------- */
@@ -195,17 +200,20 @@ p { margin: 0 0 1em; }
 .about-turn::before { content: ""; display: block; width: 1px; height: 44px; background: var(--rose); opacity: .5; margin: 0 auto 22px; }
 .about-answer p:not(.about-turn) { font-size: 16.5px; line-height: 1.75; }
 .about-answer .btn { margin-top: 10px; }
-.purpose {
+.purpose { /* Mission/Vision in the site's main dark green, same as the challenge tiles */
   display: grid; grid-template-columns: 1fr 1fr;
-  background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+  background: var(--green-900); color: #fff; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 18px 50px rgba(14,42,43,.22);
 }
 .purpose-item { padding: 34px 40px 36px; }
-.purpose-item + .purpose-item { border-left: 1px solid var(--line); }
+.purpose-item + .purpose-item { border-left: 1px solid rgba(255,255,255,.14); }
 .purpose-label { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .purpose-label .mv-icon { width: 40px; height: 40px; border-radius: 11px; margin: 0; }
 .purpose-label .mv-icon svg { width: 20px; height: 20px; }
-.purpose-label h3 { font-size: 22px; margin: 0; }
-.purpose-item p { margin: 0; font-size: 15.5px; line-height: 1.7; }
+.purpose-label h3 { font-size: 22px; margin: 0; color: #fff; }
+.purpose-item p { margin: 0; font-size: 15.5px; line-height: 1.7; color: rgba(255,255,255,.82); }
+.purpose .mv-icon { background: rgba(233,191,179,.16); }
+.purpose .mv-icon svg { stroke: var(--pink); }
 .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .mv-card {
   background: #fff; border-radius: var(--radius);
@@ -225,6 +233,7 @@ p { margin: 0 0 1em; }
 .section-head h2 { font-size: clamp(32px, 4.2vw, 46px); margin-bottom: 16px; }
 .section-head p:not(.eyebrow) { font-size: 17px; }
 .section-head p:last-child { margin-bottom: 0; }
+#solutions .section-head p:not(.eyebrow) { font-size: 16px; } /* slightly smaller intro for Solutions */
 .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .service-card {
   background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius);
@@ -241,10 +250,10 @@ p { margin: 0 0 1em; }
 
 /* ---------- Built for Africa ---------- */
 .africa { background: var(--green-900); color: #c8d3d1; padding: 0 0 110px; position: relative; }
-.pattern-strip {
+.pattern-strip { /* matches the PDF: pink outlined diamonds with a dot + muted rose diamonds, on the dark green, along the top edge */
   height: 22px; margin-bottom: 88px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Crect width='44' height='22' fill='%23ffffff'/%3E%3Cpath d='M11 1l10 10-10 10L1 11z' fill='%23b0707a'/%3E%3Cpath d='M33 3l8 8-8 8-8-8z' fill='none' stroke='%230e2a2b' stroke-width='1.2'/%3E%3Ccircle cx='33' cy='11' r='1.6' fill='%230e2a2b'/%3E%3C/svg%3E") repeat-x center/44px 22px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M11 1l10 10-10 10L1 11z' fill='%23b0707a' fill-opacity='.62'/%3E%3Cpath d='M33 1.9l9.1 9.1-9.1 9.1-9.1-9.1z' fill='none' stroke='%23f1c9bd' stroke-width='1.3'/%3E%3Ccircle cx='33' cy='11' r='1.8' fill='%23f1c9bd'/%3E%3C/svg%3E") repeat-x left center/44px 22px;
 }
 .africa h2 { color: #fff; font-size: clamp(26px, 3.4vw, 42px); margin-bottom: 22px; }
 .africa h2 em { color: var(--pink); }
@@ -533,7 +542,7 @@ html:has(.about-page) { scroll-padding-top: calc(var(--top-h) + 70px); }
   display: grid; grid-template-columns: 240px 1fr; gap: 40px;
   background: var(--green-900); color: #dfe7e5; border-radius: 26px; padding: 50px 54px;
 }
-.founder-message .eyebrow { color: var(--rose-light); font-size: 13px; line-height: 1.6; }
+.founder-message .eyebrow { color: var(--rose-light); font-size: 13px; line-height: 1.6; align-self: start; background: none; padding: 0; border-radius: 0; } /* side caption, no pill */
 .fm-body p { font-family: var(--serif); font-size: 17.5px; line-height: 1.75; }
 .fm-body p:first-child::first-letter { font-size: 3.2em; float: left; line-height: .9; margin: 6px 10px 0 0; color: var(--pink); }
 .fm-sign { font-family: var(--serif); font-style: italic; color: #fff; font-size: 22px !important; margin: 26px 0 0; }
@@ -604,7 +613,7 @@ html:has(.about-page) { scroll-padding-top: calc(var(--top-h) + 70px); }
 @media (max-width: 640px) {
   .purpose { grid-template-columns: 1fr; }
   .purpose-item { padding: 28px 24px; }
-  .purpose-item + .purpose-item { border-left: 0; border-top: 1px solid var(--line); }
+  .purpose-item + .purpose-item { border-left: 0; border-top: 1px solid rgba(255,255,255,.14); }
   .challenge-tile { padding: 20px 12px; font-size: 14px; }
   .container, .container.narrow { width: calc(100% - 36px); }
   .logo-name { font-size: 16px; }
