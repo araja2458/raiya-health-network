@@ -106,7 +106,7 @@ p { margin: 0 0 1em; }
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background: url("assets/hero-main.jpg") center 22%/cover no-repeat; /* image is pre-blurred heavily */
+  background: url("assets/hero-main.jpg?v=blur2") center 22%/cover no-repeat; /* image is pre-blurred heavily */
   filter: saturate(.9);
   transform: scale(1.06);
 }
