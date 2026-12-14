@@ -107,7 +107,7 @@ p { margin: 0 0 1em; }
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background: url("assets/hero-main.jpg") center 28%/cover no-repeat;
+  background: url("assets/hero-main.jpg") center 22%/cover no-repeat;
   filter: blur(.8px) saturate(.9);
   transform: scale(1.03);
 }
@@ -589,7 +589,14 @@ html:has(.about-page) { scroll-padding-top: calc(var(--top-h) + 70px); }
 @media (max-width: 640px) {
   .container, .container.narrow { width: calc(100% - 36px); }
   .logo { font-size: 16px; }
-  .hero { padding: 64px 0 130px; min-height: 0; }
+  /* Phone hero: the photo sits as a clear band at the top (both faces visible)
+     and fades into the dark green behind the text, instead of a zoomed-in crop */
+  .hero, .page-hero { background: var(--green-900); }
+  .hero { padding: 250px 0 130px; min-height: 0; }
+  .hero-bg { inset: 0 0 auto 0; height: 300px; background-position: 50% 30%; filter: none; transform: none; }
+  .hero-bg::after {
+    background: linear-gradient(180deg, rgba(14,42,43,.25) 0%, rgba(14,42,43,0) 30%, rgba(14,42,43,.6) 72%, var(--green-900) 100%);
+  }
   .hero-eyebrow { font-size: 11px; letter-spacing: .14em; gap: 10px; }
   .hero-eyebrow span { width: 20px; }
   .hero-sub { font-size: 17px; }
@@ -601,7 +608,7 @@ html:has(.about-page) { scroll-padding-top: calc(var(--top-h) + 70px); }
   .pattern-strip { margin-bottom: 64px; }
   .footer-top, .footer-bottom { flex-direction: column; }
   .form-actions .btn { width: 100%; white-space: normal; }
-  .page-hero { padding: 72px 0 80px; }
+  .page-hero { padding: 250px 0 80px; }
   .ab-section { padding: 72px 0; }
   .ab-dark { padding-top: 0; }
   .ab-dark .pattern-strip { margin-bottom: 64px; }
