@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261214u" />
+  <link rel="stylesheet" href="styles.css?v=20261215a" />
 </head>
 <body>
 
@@ -74,39 +74,48 @@
       </div>
     </section>
 
-    <!-- ABOUT (redesigned, no pictures) -->
+    <!-- ABOUT: problem -> turn -> answer -> purpose -->
     <section class="about" id="about">
       <div class="container">
-        <div class="about-head">
+        <div class="about-intro">
           <p class="eyebrow">About Raiya</p>
           <h2>Better Health for Africa, <em>Built by Africans.</em></h2>
+          <p class="about-statement">Across Africa, millions of people face significant challenges accessing timely, affordable, and coordinated healthcare.</p>
         </div>
-        <div class="about-grid">
-          <div class="about-lead">
-            <p class="lead">Across Africa, millions of people face significant challenges accessing timely, affordable, and coordinated healthcare.</p>
-            <ul class="challenge-list">
-              <li>Fragmented health systems</li>
-              <li>Limited medical infrastructure</li>
-              <li>Long waiting times</li>
-              <li>Disconnected healthcare providers</li>
-            </ul>
-            <p class="change-line">Raiya Health Network is being built to change that.</p>
-          </div>
-          <div class="about-body">
-            <p>We are developing an integrated, technology-driven healthcare ecosystem that connects patients, healthcare professionals, medical facilities, and essential healthcare services through one interconnected network.</p>
-            <p>Our ambition extends beyond virtual consultations. We want to build the digital connections that make healthcare more accessible, efficient, and coordinated across Africa.</p>
-            <a href="about.html" class="btn btn-green about-more">Read our story →</a>
-          </div>
+
+        <ul class="challenge-row">
+          <li class="challenge-tile">
+            <span class="ch-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span>
+            <span>Fragmented health systems</span>
+          </li>
+          <li class="challenge-tile">
+            <span class="ch-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/></svg></span>
+            <span>Limited medical infrastructure</span>
+          </li>
+          <li class="challenge-tile">
+            <span class="ch-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
+            <span>Long waiting times</span>
+          </li>
+          <li class="challenge-tile">
+            <span class="ch-icon"><svg viewBox="0 0 24 24"><path d="M9 15l-2 2a3 3 0 0 1-4-4l2-2M15 9l2-2a3 3 0 0 1 4 4l-2 2"/><path d="M8 4v2M4 8h2M16 20v-2M20 16h-2"/></svg></span>
+            <span>Disconnected healthcare providers</span>
+          </li>
+        </ul>
+
+        <div class="about-answer">
+          <p class="about-turn">Raiya Health Network is being built to change that.</p>
+          <p>We are developing an integrated, technology-driven healthcare ecosystem that connects patients, healthcare professionals, medical facilities, and essential healthcare services through one interconnected network.</p>
+          <p>Our ambition extends beyond virtual consultations. We want to build the digital connections that make healthcare more accessible, efficient, and coordinated across Africa.</p>
+          <a href="about.html" class="btn btn-green">Read our story →</a>
         </div>
-        <div class="mv-grid">
-          <article class="mv-card mv-mission">
-            <div class="mv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
-            <h3>Our Mission</h3>
+
+        <div class="purpose">
+          <article class="purpose-item">
+            <div class="purpose-label"><span class="mv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><h3>Our Mission</h3></div>
             <p>To improve healthcare access and delivery across Africa by connecting people, providers, and essential medical services through affordable, innovative technology.</p>
           </article>
-          <article class="mv-card mv-vision">
-            <div class="mv-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-            <h3>Our Vision</h3>
+          <article class="purpose-item">
+            <div class="purpose-label"><span class="mv-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Our Vision</h3></div>
             <p>A healthier Africa where everyone, regardless of location or income, can access coordinated, quality healthcare through a connected digital health ecosystem.</p>
           </article>
         </div>
@@ -423,6 +432,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261214b"></script>
+  <script src="script.js?v=20261214r"></script>
 </body>
 </html>

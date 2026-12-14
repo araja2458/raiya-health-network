@@ -108,7 +108,7 @@
   }));
 
   // Reveal on scroll
-  const items = document.querySelectorAll('.section-head, .service-card, .africa-card, .step-card, .mv-card, .audience-card, .register-form, .about-lead, .about-body, .contact-details, .ab-head, .network-panel, .ab-question, .timeline li, .name-graphic, .principles div, .founder-card, .founder-story, .founder-message, .founder-quote, .values-grid article, .approach');
+  const items = document.querySelectorAll('.section-head, .service-card, .africa-card, .step-card, .mv-card, .audience-card, .register-form, .about-intro, .challenge-tile, .about-answer, .purpose, .contact-details, .ab-head, .network-panel, .ab-question, .timeline li, .name-graphic, .principles div, .founder-card, .founder-story, .founder-message, .founder-quote, .values-grid article, .approach');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
