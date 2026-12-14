@@ -54,6 +54,13 @@
     Object.keys(byId).forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
   }
 
+  // About page: hide the section bar once the closing block reaches the top
+  const secNav = document.querySelector('.section-nav'), closingSec = document.querySelector('.closing');
+  if (secNav && closingSec) {
+    const navCheck = () => secNav.classList.toggle('is-gone', closingSec.getBoundingClientRect().top < 180);
+    window.addEventListener('scroll', navCheck, { passive: true }); navCheck();
+  }
+
   // Pre-select the "interested as" option from partnership buttons
   const form = document.getElementById('register-form');
   if (form) {
