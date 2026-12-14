@@ -111,7 +111,7 @@ p { margin: 0 0 1em; }
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background: url("assets/hero-new.jpg?v=new3") center 30%/cover no-repeat; /* newheroimage.jpeg, pre-blurred (5 at 800px = ~10px on a laptop) */
+  background: url("assets/hero-new.jpg?v=cool3") center 30%/cover no-repeat; /* newheroimage.jpeg, pre-blurred (5 at 800px = ~10px on a laptop) */
   transform: scale(1.06);
 }
 .hero-bg::after { /* light green tint so the photo keeps its warmth, a little darker behind the text; same on phones */
