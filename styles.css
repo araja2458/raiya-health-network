@@ -106,15 +106,14 @@ p { margin: 0 0 1em; }
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background: url("assets/hero-main.jpg?v=blur12") center 22%/cover no-repeat; /* image is pre-blurred heavily */
-  filter: saturate(.65); /* tones down the warm skin/sofa colours so the hero reads green, not pink */
+  background: url("assets/hero-main.jpg?v=warm12") center 22%/cover no-repeat; /* pre-blurred ~12px */
   transform: scale(1.06);
 }
-.hero-bg::after { /* medium green tint, a little darker behind the text; same on phones */
+.hero-bg::after { /* light green tint so the photo keeps its warmth, a little darker behind the text; same on phones */
   content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 55% 60% at 50% 52%, rgba(14,42,43,.46) 0%, rgba(14,42,43,.32) 60%, rgba(14,42,43,.22) 100%),
-    linear-gradient(180deg, rgba(14,42,43,.36) 0%, rgba(14,42,43,.12) 45%, rgba(14,42,43,.42) 100%);
+    radial-gradient(ellipse 55% 60% at 50% 52%, rgba(14,42,43,.40) 0%, rgba(14,42,43,.24) 60%, rgba(14,42,43,.12) 100%),
+    linear-gradient(180deg, rgba(14,42,43,.32) 0%, rgba(14,42,43,.05) 45%, rgba(14,42,43,.36) 100%);
 }
 .hero-content .hero-sub, .hero-content .hero-eyebrow, .cta-item span { text-shadow: 0 1px 12px rgba(0,0,0,.45); }
 .hero-content { position: relative; }
